@@ -1,5 +1,12 @@
 # B站直播隐身观看 油猴脚本 设计文档
 
+> [!NOTE]
+> **历史归档快照（2026-08-19 v1 规划期）**：本文档保留了项目初期的设计调研与方案讨论。当前代码（`v2.1.2`）已演进为**无 UI、无开关、恒定开启隐身**的精简实现，部分接口与模块已发生变更，实际实现请以 [`README.md`](../../../README.md) 及 [`src/`](../../../src/) 源码为准：
+> - **模块精简**：已移除 `config.js`、`ui.js`、独立 `packet.js` 及 `GM_setValue`/`GM_getValue`，仅保留 [`src/http-hook.js`](../../../src/http-hook.js) 与 [`src/ws-hook.js`](../../../src/ws-hook.js)。
+> - **当前 HTTP 处理**：`fetch` 阶段将 `getInfoByUser` 的 `room_id` 替换为假号 `27227`、将 `getDanmuInfo` 的 `credentials` 设为 `'omit'`；XHR 与 `fetch` 均阻断 `data.bilivideo.com/log/web/`（含 `te9Kl` / `s82Tq`）并伪造 `code: 0` 响应（不再拦截 `roomEntryAction` / `TrigerInteract` / `webHeartBeat`）。
+> - **当前 WS 与弹幕修复**：`ws-hook.js` 内联 16 字节包编解码逻辑，在 `op === 7` 改写 `uid=0` 的基础上，新增 `MutationObserver` 监听 `#chat-items` 并通过带登录态（`withCredentials = true`）的 `history` 接口按 `data-ct` 补回脱敏弹幕昵称。
+> - **亲密度边界**：由于当前亲密度上报同走 `data.bilivideo.com/log/web/`，下文开篇提及的“同时保留粉丝勋章亲密度”目标已在第 1.3 节及当前实现中确认无法兼得（开启隐身后亲密度不涨）。
+
 - 日期:2026-08-19
 - 形态:Tampermonkey 用户脚本(`.user.js`)
 - 目标:在 bilibili.com 直播页隐身观看——主播看不到我进房、我不出现在在线人数/在线列表,同时保留粉丝勋章亲密度

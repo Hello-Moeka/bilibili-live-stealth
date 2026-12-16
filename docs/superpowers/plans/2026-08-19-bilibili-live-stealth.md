@@ -1,5 +1,8 @@
 # B站直播隐身观看油猴脚本 实现计划
 
+> [!NOTE]
+> **历史归档快照（2026-08-19 v1 实现计划）**：本文档记录了项目 v1 阶段的初始脚手架与任务拆解。当前仓库（`v2.1.2`）已完成重构：移除了 `src/config.js`、`src/ui.js`、`src/packet.js` 及对应的 `GM_setValue`/`GM_getValue` 开关逻辑，合并为 [`src/http-hook.js`](../../../src/http-hook.js)、[`src/ws-hook.js`](../../../src/ws-hook.js)、[`build.js`](../../../build.js) 与 `test/` 下的 4 个测试文件（22 个测试），并明确放弃“保留亲密度”目标。当前现状请以 [`README.md`](../../../README.md) 为准。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** 实现一个 Tampermonkey 用户脚本,在 bilibili.com 直播页拦截进房上报与在线心跳 HTTP 请求、改写 WebSocket 进房认证包的 uid 为 0,达到主播看不到进房、不在在线列表的隐身效果,同时保留粉丝勋章亲密度。
